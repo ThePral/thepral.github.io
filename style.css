@@ -270,8 +270,6 @@ footer svg { transform: rotate(180deg) }
   .links a { font-size: 13px }
   .links a.primary { padding: 11px 14px; gap: 6px }
   .links svg { width: 17px; height: 17px }
-  #contact .links a.primary { width: 100%; font-size: 15px }
-  #contact .links { justify-content: center; column-gap: 24px }
   .projects { padding-top: 28px }
   footer, footer a { font-size: 13px }
 }
@@ -284,4 +282,65 @@ footer svg { transform: rotate(180deg) }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
   * { transition: none !important }
+}
+
+.influences { padding: 58px 0 68px }
+.shelf {
+  --gap: clamp(16px, 1.6vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 30px;
+}
+.books { grid-column: span 4 }
+.podcasts { grid-column: span 2 }
+.shelf .eyebrow { margin: 0 0 16px; justify-content: flex-start; font-size: 13px }
+.shelf .eyebrow::before { width: 21px }
+.shelf .eyebrow::after { display: none }
+.covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) }
+.books .covers { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.cover { display: block; border-radius: 10px; cursor: zoom-in }
+.cover img, #cover-viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.cover img {
+  margin-bottom: 13px;
+  outline: 1px solid #0001;
+  outline-offset: -1px;
+  box-shadow: 0 4px 10px #241f220e;
+  transition: transform .2s;
+}
+.cover:hover img { transform: translateY(-4px) }
+.cover strong, .caption strong { display: block; color: inherit; line-height: 1.25; letter-spacing: -.025em }
+.cover span, .caption span { display: block; color: var(--copy); font-size: 14px; margin-top: 5px }
+#cover-viewer {
+  width: min(91vw, 520px, 74dvh);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 14px;
+  border: 0;
+  border-radius: 18px;
+}
+#cover-viewer::backdrop { background: #101013c9 }
+.caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 0 4px }
+.caption button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tint) }
+body:has(#cover-viewer[open]) { overflow: hidden }
+@media (max-width: 1000px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 32px }
+}
+@media (max-width: 800px) {
+  .influences { padding: 42px 0 }
+  .shelf { grid-template-columns: 1fr; margin-top: 24px }
+  .books, .podcasts { grid-column: auto }
+  .books .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px }
+}
+@media (max-width: 670px) {
+  #contact .links a.primary { width: auto; font-size: 14px; min-width: 94px }
+  #contact .links { justify-content: flex-start; column-gap: min(5vw, 24px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover img { transition: none }
 }

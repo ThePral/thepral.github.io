@@ -44,3 +44,37 @@ for (const event of ['scroll', 'resize', 'hashchange', 'load']) {
   window.addEventListener(event, highlightSection)
 }
 highlightSection()
+
+const viewer = document.querySelector('#cover-viewer')
+const covers = [...document.querySelectorAll('.cover')]
+let currentCover = 0
+
+function displayCover(index) {
+  currentCover = (index + covers.length) % covers.length
+  const cover = covers[currentCover]
+  viewer.querySelector('img').src = cover.href
+  viewer.querySelector('strong').textContent = cover.querySelector('strong').textContent
+  viewer.querySelector('span').textContent = cover.querySelector('span').textContent
+}
+
+if (typeof viewer.showModal === 'function') {
+  covers.forEach((cover, index) => {
+    cover.setAttribute('aria-haspopup', 'dialog')
+    cover.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      displayCover(index)
+      viewer.showModal()
+    })
+  })
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') displayCover(currentCover + 1)
+    if (event.key === 'ArrowLeft') displayCover(currentCover - 1)
+  })
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return
+    const box = viewer.getBoundingClientRect()
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) viewer.close()
+  })
+}
